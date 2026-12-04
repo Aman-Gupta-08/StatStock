@@ -1,0 +1,22 @@
+# Python & Backend artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.local
+
+# Node & Frontend artifacts
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+.env*.local
+
+# OS & Editor files
+.DS_Store
+*.log
