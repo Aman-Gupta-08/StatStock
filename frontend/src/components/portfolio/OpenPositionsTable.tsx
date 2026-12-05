@@ -93,16 +93,18 @@ export function OpenPositionsTable({
   };
 
   return (
-    <section className="rounded-xl border border-[#1F2937] bg-[#111827]">
+    <section className="rounded-[12px] border border-[#1F2937] bg-[#111827]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1F2937] px-5 py-4">
         <div>
-          <h2 className="text-base font-semibold text-white">Open Positions</h2>
-          <p className="text-xs text-slate-400">
+          <h2 className="text-[15px] font-semibold leading-[22px] tracking-[-0.1px] text-[#F9FAFB]">
+            Open Positions
+          </h2>
+          <p className="text-[12px] text-[#9CA3AF]">
             Active simulated trades with live target/stop-loss bounds and
             unrealized P&amp;L.
           </p>
         </div>
-        <span className="tabular-nums-mono rounded-full border border-[#1F2937] bg-[#0B0F19] px-2.5 py-1 text-xs font-medium text-slate-300">
+        <span className="tabular-nums-mono rounded-full border border-[#1F2937] bg-[#161F30] px-3 py-1 text-[12px] font-semibold text-[#E5E7EB]">
           {trades.length} Open
         </span>
       </div>
@@ -110,36 +112,33 @@ export function OpenPositionsTable({
       {loading && (
         <div className="space-y-3 p-5">
           {[0, 1, 2].map((idx) => (
-            <div
-              key={idx}
-              className="h-12 animate-pulse rounded-lg bg-slate-800/70"
-            />
+            <div key={idx} className="h-12 rounded-[8px] bg-[#161F30]" />
           ))}
         </div>
       )}
 
       {!loading && trades.length === 0 && (
         <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-          <p className="text-sm font-medium text-slate-200">
+          <p className="text-[14px] font-semibold text-[#F9FAFB]">
             No open paper positions
           </p>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <p className="mt-1 max-w-md text-[13px] text-[#9CA3AF]">
             Run a walk-forward StackingClassifier prediction on any US or NSE
             stock and simulate a paper trade from the P&amp;L calculator.
           </p>
           <Link
             href="/analyze"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-[#0ea572]"
+            className="institutional-transition mt-4 inline-flex items-center gap-1.5 rounded-[8px] bg-[#06B6D4] px-4 py-2 text-[13px] font-semibold text-[#042F2E] hover:bg-[#22D3EE]"
           >
-            Analyze a Stock
+            Open Prediction Lab
           </Link>
         </div>
       )}
 
       {!loading && trades.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="border-b border-[#1F2937] bg-[#0B0F19]/60 text-xs uppercase tracking-wider text-slate-400">
+          <table className="w-full min-w-[820px] text-left text-[13px]">
+            <thead className="border-b border-[#1F2937] bg-[#0D1320] text-[11px] uppercase tracking-[0.2px] text-[#9CA3AF]">
               <tr>
                 <th className="px-5 py-3 font-medium">Ticker</th>
                 <th className="px-4 py-3 font-medium">Direction</th>
@@ -168,46 +167,46 @@ export function OpenPositionsTable({
 
                 return (
                   <React.Fragment key={trade.tradeId}>
-                    <tr className="transition-colors hover:bg-[#161F30]/60">
-                      <td className="px-5 py-3.5 font-semibold text-white">
+                    <tr className="institutional-transition hover:bg-[#161F30]">
+                      <td className="tabular-nums-mono px-5 py-3.5 font-semibold text-[#F9FAFB]">
                         <Link
                           href={`/analyze?ticker=${encodeURIComponent(
                             trade.ticker
                           )}`}
-                          className="hover:text-[#06B6D4]"
+                          className="institutional-transition hover:text-[#67E8F9]"
                         >
                           {trade.ticker}
                         </Link>
                       </td>
                       <td className="px-4 py-3.5">
                         {trade.direction === "LONG" ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-0.5 text-xs font-semibold text-[#10B981]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/30 bg-[#064E3B] px-2.5 py-0.5 text-[11px] font-semibold uppercase text-[#6EE7B7]">
                             <ArrowUpRight className="h-3.5 w-3.5" />
                             LONG
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#EF4444]/30 bg-[#EF4444]/10 px-2.5 py-0.5 text-xs font-semibold text-[#EF4444]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#EF4444]/30 bg-[#450A0A] px-2.5 py-0.5 text-[11px] font-semibold uppercase text-[#FCA5A5]">
                             <ArrowDownRight className="h-3.5 w-3.5" />
                             SHORT
                           </span>
                         )}
                       </td>
-                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-slate-200">
+                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-[#E5E7EB]">
                         {formatQuantity(trade.quantity)}
                       </td>
-                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-slate-200">
+                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-[#E5E7EB]">
                         {formatCurrency(trade.entryPrice, currency)}
                       </td>
-                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-xs">
+                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-[12px]">
                         <span className="text-[#10B981]">
                           TP {formatCurrency(trade.targetPrice, currency)}
                         </span>
-                        <span className="mx-1.5 text-slate-600">/</span>
+                        <span className="mx-1.5 text-[#374151]">/</span>
                         <span className="text-[#EF4444]">
                           SL {formatCurrency(trade.stopLossPrice, currency)}
                         </span>
                       </td>
-                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-slate-200">
+                      <td className="tabular-nums-mono px-4 py-3.5 text-right text-[#E5E7EB]">
                         {formatCurrency(trade.investedAmount, currency)}
                       </td>
                       <td className="tabular-nums-mono px-4 py-3.5 text-right">
@@ -218,16 +217,16 @@ export function OpenPositionsTable({
                                 ? "text-[#10B981]"
                                 : pnlNegative
                                   ? "text-[#EF4444]"
-                                  : "text-slate-300"
+                                  : "text-[#E5E7EB]"
                             }`}
                           >
                             <div>{formatSignedCurrency(pnl, currency)}</div>
-                            <div className="text-xs opacity-90">
+                            <div className="text-[12px]">
                               {formatSignedPercent(pct)}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-500">
+                          <span className="text-[12px] text-[#9CA3AF]">
                             Awaiting live quote
                           </span>
                         )}
@@ -241,7 +240,7 @@ export function OpenPositionsTable({
                               onClick={() =>
                                 void handleConfirmClose(trade.tradeId)
                               }
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#EF4444] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-red-600 disabled:opacity-60"
+                              className="institutional-transition inline-flex items-center gap-1 rounded-[8px] bg-[#EF4444] px-2.5 py-1.5 text-[12px] font-semibold text-white hover:bg-red-600 disabled:opacity-60"
                             >
                               {isClosing ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -254,7 +253,7 @@ export function OpenPositionsTable({
                               type="button"
                               disabled={isClosing}
                               onClick={() => setConfirmingId(null)}
-                              className="inline-flex items-center rounded-lg border border-[#1F2937] bg-[#0B0F19] p-1.5 text-slate-400 hover:text-white disabled:opacity-60"
+                              className="institutional-transition inline-flex items-center rounded-[8px] border border-[#1F2937] bg-[#090D16] p-1.5 text-[#9CA3AF] hover:border-[#374151] hover:text-[#F9FAFB] disabled:opacity-60"
                               aria-label="Cancel close position"
                             >
                               <X className="h-3.5 w-3.5" />
@@ -267,7 +266,7 @@ export function OpenPositionsTable({
                               setRowError(null);
                               setConfirmingId(trade.tradeId);
                             }}
-                            className="rounded-lg border border-[#1F2937] bg-[#0B0F19] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#EF4444]/60 hover:bg-[#EF4444]/10 hover:text-[#EF4444]"
+                            className="institutional-transition rounded-[8px] border border-[#1F2937] bg-[#161F30] px-3 py-1.5 text-[12px] font-semibold text-[#E5E7EB] hover:border-[#EF4444]/60 hover:bg-[#450A0A] hover:text-[#FCA5A5]"
                           >
                             Close Position
                           </button>
@@ -276,9 +275,9 @@ export function OpenPositionsTable({
                     </tr>
                     {rowError?.id === trade.tradeId && (
                       <tr>
-                        <td colSpan={8} className="bg-[#EF4444]/10 px-5 py-2">
-                          <div className="flex items-center gap-2 text-xs text-[#EF4444]">
-                            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        <td colSpan={8} className="bg-[#450A0A] px-5 py-2">
+                          <div className="flex items-center gap-2 text-[12px] text-[#FCA5A5]">
+                            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#EF4444]" />
                             <span>{rowError.message}</span>
                           </div>
                         </td>

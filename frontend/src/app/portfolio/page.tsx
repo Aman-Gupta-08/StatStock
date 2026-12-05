@@ -7,9 +7,10 @@ import {
   Briefcase,
   CheckCircle2,
   Lock,
+  LogIn,
   RefreshCw,
 } from "lucide-react";
-import { useWallet } from "@/components/layout/WalletContext";
+import { useAuth } from "@/context/AuthContext";
 import { ClosedTradesHistory } from "@/components/portfolio/ClosedTradesHistory";
 import { OpenPositionsTable } from "@/components/portfolio/OpenPositionsTable";
 import { PortfolioSummaryCards } from "@/components/portfolio/PortfolioSummaryCards";
@@ -70,7 +71,7 @@ function computeFallbackMetrics(
 }
 
 export default function PortfolioPage() {
-  const { wallet, user, refreshWallet } = useWallet();
+  const { status, wallet, user, refreshWallet, openAuthModal } = useAuth();
   const [trades, setTrades] = useState<PaperTrade[]>([]);
   const [serverMetrics, setServerMetrics] = useState<PortfolioMetrics | null>(
     null
@@ -110,7 +111,7 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     void loadTrades();
-  }, [loadTrades]);
+  }, [loadTrades, status]);
 
   const handleCloseTrade = useCallback(
     async (tradeId: string) => {
@@ -170,17 +171,16 @@ export default function PortfolioPage() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1F2937] bg-[#111827] text-[#06B6D4]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#06B6D4]/40 bg-[#083344] text-[#67E8F9]">
             <Briefcase className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-white sm:text-2xl">
+            <h1 className="text-[24px] font-bold leading-[32px] tracking-[-0.4px] text-[#F9FAFB]">
               Portfolio &amp; P&amp;L Tracker
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-[13px] text-[#9CA3AF]">
               Monitor open paper positions, realize profit/loss, and audit your
               closed trade win rate.
             </p>
@@ -194,45 +194,53 @@ export default function PortfolioPage() {
             void Promise.all([loadTrades(), refreshWallet()]);
           }}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#1F2937] bg-[#111827] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-[#161F30] disabled:opacity-60"
+          className="institutional-transition inline-flex items-center gap-2 rounded-[8px] border border-[#1F2937] bg-[#111827] px-3.5 py-2 text-[12px] font-semibold text-[#E5E7EB] hover:border-[#374151] hover:bg-[#161F30] disabled:opacity-60"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh Portfolio
         </button>
       </div>
 
-      {/* Closure Confirmation Banner */}
       {statusNotice && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-3 text-sm text-[#10B981]">
+        <div className="flex items-center justify-between gap-3 rounded-[12px] border border-[#10B981]/40 bg-[#064E3B] px-4 py-3 text-[13px] text-[#6EE7B7]">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
             <span>{statusNotice}</span>
           </div>
           <button
             type="button"
             onClick={() => setStatusNotice(null)}
-            className="text-xs underline hover:text-emerald-300"
+            className="text-[12px] font-semibold underline hover:text-white"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Unauthenticated State */}
       {unauthenticated && (
-        <div className="rounded-xl border border-[#1F2937] bg-[#111827] p-8 text-center">
+        <div className="rounded-[12px] border border-[#1F2937] bg-[#111827] p-8 text-center">
           <Lock className="mx-auto h-8 w-8 text-[#F59E0B]" />
-          <h2 className="mt-3 text-base font-semibold text-white">
+          <h2 className="mt-3 text-[18px] font-semibold text-[#F9FAFB]">
             Sign in to view your Virtual Portfolio
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-xs text-slate-400">
+          <p className="mx-auto mt-1.5 max-w-md text-[13px] text-[#9CA3AF]">
             Your simulated cash balance, open paper positions, and realized P&amp;L
-            ledger are tied to your QuantPulse account.
+            ledger are tied to your StatStock account.
           </p>
-          <div className="mt-4 flex justify-center gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                openAuthModal("login", "Sign in to access your virtual portfolio.")
+              }
+              className="institutional-transition inline-flex items-center gap-1.5 rounded-[8px] bg-[#06B6D4] px-4 py-2 text-[13px] font-semibold text-[#042F2E] hover:bg-[#22D3EE]"
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              Sign In / Register
+            </button>
             <Link
               href="/analyze"
-              className="rounded-lg border border-[#1F2937] bg-[#0B0F19] px-4 py-2 text-xs font-medium text-slate-200 hover:border-slate-600"
+              className="institutional-transition rounded-[8px] border border-[#1F2937] bg-[#161F30] px-4 py-2 text-[13px] font-semibold text-[#E5E7EB] hover:border-[#374151]"
             >
               Go to Prediction Lab
             </Link>
@@ -240,17 +248,16 @@ export default function PortfolioPage() {
         </div>
       )}
 
-      {/* Error State */}
       {errorMessage && !unauthenticated && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-4 text-sm text-[#EF4444]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#EF4444]/40 bg-[#450A0A] p-4 text-[13px] text-[#FCA5A5]">
           <div className="flex items-center gap-2.5">
-            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#EF4444]" />
             <span>{errorMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => void loadTrades()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#EF4444]/40 bg-[#0B0F19] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#161F30]"
+            className="institutional-transition inline-flex items-center gap-1.5 rounded-[8px] border border-[#EF4444]/40 bg-[#111827] px-3 py-1.5 text-[12px] font-semibold text-[#F9FAFB] hover:border-[#EF4444]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Retry
@@ -258,7 +265,6 @@ export default function PortfolioPage() {
         </div>
       )}
 
-      {/* Portfolio KPIs + Tables */}
       {!unauthenticated && !errorMessage && (
         <>
           <PortfolioSummaryCards metrics={metrics} loading={loading} />

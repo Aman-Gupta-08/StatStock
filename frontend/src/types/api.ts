@@ -103,6 +103,9 @@ export interface ForecastConePoint {
   p50: number;
   p75: number;
   p90: number;
+  lower_95?: number;
+  median?: number;
+  upper_95?: number;
   arimaForecast?: number | null;
 }
 
@@ -206,6 +209,7 @@ export interface Post {
   body: string;
   upvoteCount: number;
   hasUpvoted?: boolean;
+  commentCount?: number;
   prediction?: PredictionSnapshot;
   createdAt: string;
   updatedAt: string;

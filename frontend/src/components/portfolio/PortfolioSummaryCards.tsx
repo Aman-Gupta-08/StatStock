@@ -17,7 +17,7 @@ interface PortfolioSummaryCardsProps {
 function pnlColorClass(value: number): string {
   if (value > 0) return "text-[#10B981]";
   if (value < 0) return "text-[#EF4444]";
-  return "text-slate-200";
+  return "text-[#E5E7EB]";
 }
 
 export function PortfolioSummaryCards({
@@ -26,15 +26,15 @@ export function PortfolioSummaryCards({
 }: PortfolioSummaryCardsProps) {
   if (loading || !metrics) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {[0, 1, 2, 3].map((idx) => (
           <div
             key={idx}
-            className="rounded-xl border border-[#1F2937] bg-[#111827] p-5"
+            className="rounded-[12px] border border-[#1F2937] bg-[#111827] p-5"
           >
-            <div className="h-4 w-28 animate-pulse rounded bg-slate-800" />
-            <div className="mt-3 h-7 w-36 animate-pulse rounded bg-slate-800" />
-            <div className="mt-2 h-3.5 w-24 animate-pulse rounded bg-slate-800/80" />
+            <div className="h-4 w-28 rounded bg-[#161F30]" />
+            <div className="mt-3 h-8 w-36 rounded bg-[#161F30]" />
+            <div className="mt-2 h-3.5 w-24 rounded bg-[#161F30]" />
           </div>
         ))}
       </div>
@@ -51,25 +51,23 @@ export function PortfolioSummaryCards({
       : 0;
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {/* 1. Total Portfolio Value */}
-      <div className="rounded-xl border border-[#1F2937] bg-[#111827] p-5">
-        <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <div className="rounded-[12px] border border-[#1F2937] bg-[#111827] p-5">
+        <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.2px] text-[#9CA3AF]">
           <span>Total Portfolio Value</span>
           <Wallet className="h-4 w-4 text-[#F59E0B]" />
         </div>
-        <p className="tabular-nums-mono mt-2.5 text-2xl font-bold text-white">
+        <p className="tabular-nums-mono mt-2.5 text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-[#F9FAFB]">
           {formatCurrency(metrics.totalPortfolioValue, metrics.currency)}
         </p>
-        <p className="tabular-nums-mono mt-1.5 text-xs text-slate-400">
+        <p className="tabular-nums-mono mt-2 text-[12px] text-[#9CA3AF]">
           Cash {formatCurrency(metrics.availableCash, metrics.currency)} + Open{" "}
           {formatCurrency(metrics.openPositionsValue, metrics.currency)}
         </p>
       </div>
 
-      {/* 2. Realized P&L */}
-      <div className="rounded-xl border border-[#1F2937] bg-[#111827] p-5">
-        <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+      <div className="rounded-[12px] border border-[#1F2937] bg-[#111827] p-5">
+        <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.2px] text-[#9CA3AF]">
           <span>Realized P&amp;L</span>
           {metrics.realizedPnl >= 0 ? (
             <TrendingUp className="h-4 w-4 text-[#10B981]" />
@@ -78,22 +76,21 @@ export function PortfolioSummaryCards({
           )}
         </div>
         <p
-          className={`tabular-nums-mono mt-2.5 text-2xl font-bold ${pnlColorClass(
+          className={`tabular-nums-mono mt-2.5 text-[28px] font-bold leading-[34px] tracking-[-0.5px] ${pnlColorClass(
             metrics.realizedPnl
           )}`}
         >
           {formatSignedCurrency(metrics.realizedPnl, metrics.currency)}
         </p>
-        <p className="tabular-nums-mono mt-1.5 text-xs text-slate-400">
+        <p className="tabular-nums-mono mt-2 text-[12px] text-[#9CA3AF]">
           Across {metrics.totalClosedTrades} closed{" "}
           {metrics.totalClosedTrades === 1 ? "trade" : "trades"} (
           {formatSignedPercent(realizedPct)})
         </p>
       </div>
 
-      {/* 3. Unrealized P&L */}
-      <div className="rounded-xl border border-[#1F2937] bg-[#111827] p-5">
-        <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+      <div className="rounded-[12px] border border-[#1F2937] bg-[#111827] p-5">
+        <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.2px] text-[#9CA3AF]">
           <span>Unrealized P&amp;L</span>
           {metrics.unrealizedPnl >= 0 ? (
             <TrendingUp className="h-4 w-4 text-[#10B981]" />
@@ -102,30 +99,29 @@ export function PortfolioSummaryCards({
           )}
         </div>
         <p
-          className={`tabular-nums-mono mt-2.5 text-2xl font-bold ${pnlColorClass(
+          className={`tabular-nums-mono mt-2.5 text-[28px] font-bold leading-[34px] tracking-[-0.5px] ${pnlColorClass(
             metrics.unrealizedPnl
           )}`}
         >
           {formatSignedCurrency(metrics.unrealizedPnl, metrics.currency)}
         </p>
-        <p className="tabular-nums-mono mt-1.5 text-xs text-slate-400">
+        <p className="tabular-nums-mono mt-2 text-[12px] text-[#9CA3AF]">
           On {formatCurrency(metrics.investedAmount, metrics.currency)} invested
           ({formatSignedPercent(unrealizedPct)})
         </p>
       </div>
 
-      {/* 4. Win Rate (%) */}
-      <div className="rounded-xl border border-[#1F2937] bg-[#111827] p-5">
-        <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-slate-400">
+      <div className="rounded-[12px] border border-[#1F2937] bg-[#111827] p-5">
+        <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.2px] text-[#9CA3AF]">
           <span>Win Rate</span>
           <Award className="h-4 w-4 text-[#06B6D4]" />
         </div>
-        <p className="tabular-nums-mono mt-2.5 text-2xl font-bold text-white">
+        <p className="tabular-nums-mono mt-2.5 text-[28px] font-bold leading-[34px] tracking-[-0.5px] text-[#F9FAFB]">
           {metrics.totalClosedTrades > 0
             ? `${metrics.winRate.toFixed(1)}%`
             : "—"}
         </p>
-        <p className="tabular-nums-mono mt-1.5 text-xs text-slate-400">
+        <p className="tabular-nums-mono mt-2 text-[12px] text-[#9CA3AF]">
           {metrics.winningTrades} winning / {metrics.totalClosedTrades} closed
         </p>
       </div>
